@@ -1,0 +1,16 @@
+[Unit]
+Description=Turtle Beach Flightdeck HAT 2 Virtualizer
+# udev must enumerate the device before we create the virtual device for HAT 2
+After=systemd-udevd.service
+Wants=systemd-udevd.service
+
+[Service]
+Type=simple
+# Update these paths for your specific system configuration
+ExecStart=/usr/bin/python3 /opt/tb_hat_fix/tb_hat_fix.py
+# If the stick is unplugged or the script crashes, it will automatically try to restart
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
